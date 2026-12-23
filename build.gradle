@@ -1,0 +1,73 @@
+plugins {
+    id 'java-library'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
+}
+
+group = 'be.artex'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    api 'org.jetbrains:annotations:26.1.0'
+
+    compileOnly "net.kyori:adventure-text-minimessage:5.2.0"
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
+}
+
+def targetJavaVersion = 25
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+mavenPublishing {
+    coordinates(
+            'io.github.artex154',
+            'YAPIL',
+            version
+    )
+
+    publishToMavenCentral()
+    signAllPublications()
+
+    pom {
+        name = 'YAPIL'
+        description = "A Java utility library for 1.8 PaperMC's inventories."
+        url = 'https://github.com/artex154/YAPIL'
+
+        licenses {
+            license {
+                name = 'The MIT License'
+                url = 'https://opensource.org/license/mit'
+            }
+        }
+
+        developers {
+            developer {
+                id = 'artex154'
+                name = 'Alexander'
+            }
+        }
+
+        scm {
+            url = 'https://github.com/artex154/Strontium'
+            connection = 'scm:git:git://github.com/artex154/Strontium.git'
+            developerConnection = 'scm:git:ssh://git@github.com/artex154/Strontium.git'
+        }
+    }
+}
