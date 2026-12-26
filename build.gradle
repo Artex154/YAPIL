@@ -65,9 +65,9 @@ mavenPublishing {
         }
 
         scm {
-            url = 'https://github.com/artex154/Strontium'
-            connection = 'scm:git:git://github.com/artex154/Strontium.git'
-            developerConnection = 'scm:git:ssh://git@github.com/artex154/Strontium.git'
+            url = 'https://github.com/artex154/YAPIL'
+            connection = 'scm:git:git://github.com/artex154/YAPIL.git'
+            developerConnection = 'scm:git:ssh://git@github.com/artex154/YAPIL.git'
         }
     }
 }

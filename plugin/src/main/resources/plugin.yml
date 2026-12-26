@@ -1,0 +1,4 @@
+name: YAPILTest
+version: "0.1.0"
+main: be.artex.YAPILTest.YAPILTest
+api-version: '26.3'
